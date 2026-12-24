@@ -90,6 +90,25 @@
     </div>
   `;
 
+  // A small, accessible side door on pages that use the shared navigation.
+  if (current !== 'backrooms') {
+    const sideDoor = document.createElement('a');
+    sideDoor.className = 'backrooms-entry';
+    sideDoor.href = href('backrooms.html');
+    sideDoor.setAttribute('aria-label', 'Enter the secret Backrooms artwork');
+    sideDoor.innerHTML = '<span class="backrooms-entry__orb" aria-hidden="true"></span>';
+    const narrowDoor = window.matchMedia('(max-width: 760px)');
+    const placeSideDoor = () => {
+      if (narrowDoor.matches) {
+        nav.querySelector('.site-nav__inner').insertBefore(sideDoor, nav.querySelector('.site-menu-button'));
+      } else {
+        document.body.append(sideDoor);
+      }
+    };
+    placeSideDoor();
+    narrowDoor.addEventListener('change', placeSideDoor);
+  }
+
   // Keep visitors anchored in the portfolio: internal pages navigate in place,
   // while external destinations and downloadable documents open separately.
   document.querySelectorAll('a[href]').forEach((link) => {

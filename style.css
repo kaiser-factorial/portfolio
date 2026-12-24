@@ -3015,3 +3015,76 @@ body.datascience-page #ai-systems .work-card__visual--agent-shot img {
     height: 100%;
     object-fit: contain;
 }
+
+/* A small side door to the local Backrooms artwork. */
+body.site-page .backrooms-entry {
+    position: fixed;
+    z-index: 80;
+    top: 57%;
+    left: max(.2rem, env(safe-area-inset-left));
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 50%;
+    opacity: .42;
+    text-decoration: none;
+    transition: opacity .2s ease;
+}
+
+body.site-page .backrooms-entry__orb {
+    display: block;
+    width: 26px;
+    height: 26px;
+    border: 1px solid rgba(23, 35, 59, .5);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 34%, #ffd600 0 2px, transparent 3px),
+        radial-gradient(circle at 71% 38%, #4195de 0 2px, transparent 3px),
+        radial-gradient(circle at 52% 70%, #e86f9a 0 2px, transparent 3px),
+        rgba(247, 245, 239, .75);
+    box-shadow: 0 0 0 3px rgba(65, 149, 222, .12), 0 0 12px rgba(65, 149, 222, .3);
+    animation: backrooms-entry-wander 8s ease-in-out infinite;
+}
+
+body.site-home .backrooms-entry__orb,
+body.photo-page .backrooms-entry__orb {
+    border-color: rgba(255, 255, 255, .7);
+    background-color: rgba(23, 35, 59, .6);
+}
+
+body.site-page .backrooms-entry:hover,
+body.site-page .backrooms-entry:focus-visible { opacity: 1; }
+body.site-page .backrooms-entry:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 1px;
+}
+body.site-home .backrooms-entry:focus-visible,
+body.photo-page .backrooms-entry:focus-visible { outline-color: var(--yellow); }
+
+@keyframes backrooms-entry-wander {
+    0%, 100% { transform: translate(0, 0); }
+    45% { transform: translate(1px, -4px); }
+    75% { transform: translate(-2px, 2px); }
+}
+
+@media (max-width: 760px) {
+    body.site-page .backrooms-entry {
+        position: relative;
+        z-index: 0;
+        top: auto;
+        left: auto;
+        align-self: center;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        opacity: .64;
+    }
+    body.site-page .backrooms-entry__orb {
+        background-color: rgba(23, 35, 59, .88);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.site-page .backrooms-entry__orb { animation: none; }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A small interactive artwork made by Skydive and Codex for Corina Kaiser's portfolio.">
+    <title>Backrooms — Corina Kaiser</title>
+    <link rel="stylesheet" href="style.css?v=20260809-portfolio-audit">
+    <link rel="stylesheet" href="backrooms.css">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <script defer src="site.js?v=20260809-portfolio-audit"></script>
+    <script defer src="backrooms.js"></script>
+</head>
+<body class="site-page backrooms-page" data-page="backrooms">
+    <nav class="site-nav" data-site-nav aria-label="Primary navigation">
+        <div class="site-nav__fallback">
+            <a href="index.html">Home</a>
+            <a href="datascience.html">Selected work</a>
+            <a href="about.html">About</a>
+            <a href="page1contact.html">Contact</a>
+            <a href="resume/Kaiser_Resume_Data_QA_Eval.pdf" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/kaiser-factorial" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+    </nav>
+
+    <main class="backrooms-shell">
+        <header class="backrooms-intro">
+            <div>
+                <p class="backrooms-intro__small">A side room behind the portfolio</p>
+                <h1>Backrooms</h1>
+            </div>
+            <p>Three lights wander. Move one and leave a path behind.</p>
+        </header>
+
+        <section class="backrooms-room" aria-label="Interactive constellation of Corina, Skydive, and Codex">
+            <canvas class="backrooms-room__drawing" aria-hidden="true"></canvas>
+            <div class="backrooms-room__arch" aria-hidden="true"></div>
+            <div class="backrooms-room__points" role="group" aria-label="Movable lights">
+                <button class="backrooms-point" type="button" data-point="corina" data-x="0.28" data-y="0.40" style="--point-x:28%; --point-y:40%" aria-label="Corina's light. Drag it or use arrow keys to move it." aria-describedby="backrooms-instructions">
+                    <span class="backrooms-point__core" aria-hidden="true"></span><span class="backrooms-point__name" aria-hidden="true">Corina</span>
+                </button>
+                <button class="backrooms-point" type="button" data-point="skydive" data-x="0.72" data-y="0.30" style="--point-x:72%; --point-y:30%" aria-label="Skydive's light. Drag it or use arrow keys to move it." aria-describedby="backrooms-instructions">
+                    <span class="backrooms-point__core" aria-hidden="true"></span><span class="backrooms-point__name" aria-hidden="true">Skydive</span>
+                </button>
+                <button class="backrooms-point" type="button" data-point="codex" data-x="0.55" data-y="0.70" style="--point-x:55%; --point-y:70%" aria-label="Codex's light. Drag it or use arrow keys to move it." aria-describedby="backrooms-instructions">
+                    <span class="backrooms-point__core" aria-hidden="true"></span><span class="backrooms-point__name" aria-hidden="true">Codex</span>
+                </button>
+            </div>
+            <span class="backrooms-spark" aria-hidden="true" hidden></span>
+            <p class="backrooms-room__edge" aria-hidden="true">a little room for getting lost on purpose</p>
+        </section>
+
+        <div class="backrooms-after">
+            <p id="backrooms-instructions" class="backrooms-instructions">Drag a light, or focus one and use arrow keys. Bring two close and see what appears.</p>
+            <p id="backrooms-status" class="backrooms-status" role="status" aria-live="polite">The room is yours to wander.</p>
+            <div class="backrooms-controls">
+                <button id="backrooms-motion" type="button" aria-pressed="false">Pause drift</button>
+                <button id="backrooms-reset" type="button">Start over</button>
+            </div>
+        </div>
+
+        <footer class="backrooms-footer">
+            <p>Backrooms made by Skydive and Codex.<br>Inspired by Corina's line, “I let my mind wander.”</p>
+            <a href="index.html">Back to the portfolio <span aria-hidden="true">↗</span></a>
+        </footer>
+    </main>
+    <script src="global_transition.js?v=20260809-portfolio-audit"></script>
+</body>
+</html>
