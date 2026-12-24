@@ -84,7 +84,6 @@
         ${navItems.slice(1).map((item) => `
           <a class="site-menu__link${current === item.key ? ' is-current' : ''}" href="${item.href}"${current === item.key ? ' aria-current="page"' : ''}>${item.label}</a>
         `).join('')}
-        <a class="site-menu__utility site-menu__resume" href="${href('resume/Kaiser_Resume_Data_QA_Eval.pdf')}" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
         <a class="site-menu__github" href="https://github.com/kaiser-factorial" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
