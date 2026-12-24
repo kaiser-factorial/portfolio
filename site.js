@@ -10,21 +10,21 @@
 
   const workGroups = [
     {
-      label: 'AI systems & research',
+      label: 'Multi-Agent Systems',
       href: `${href('datascience.html')}#ai-systems`,
-        items: [
-          { label: 'Unified Memory Hub', href: href('case-studies/memory-hub.html') },
-          { label: 'Joint Session', href: href('case-studies/joint-ai-chat.html') },
-          { label: 'Ledger + Bulwork', href: href('case-studies/ledger-bulwork.html') },
-          { label: 'NemoH Routing Research', href: href('case-studies/nemoh-routing.html') }
-        ]
-      },
+      items: [
+        { label: 'room-cli', href: 'https://github.com/kaiser-factorial/room-cli', external: true },
+        { label: 'The Room', href: 'https://huggingface.co/spaces/brick-factorial/the-room', external: true },
+        { label: 'Joint Session', href: href('case-studies/joint-ai-chat.html') },
+        { label: 'brain.vat', href: 'https://www.vat.social/', external: true }
+      ]
+    },
     {
       label: 'Data analysis & interaction',
       href: `${href('datascience.html')}#data-interaction`,
       items: [
-        { label: 'Scatter Lab', href: href('case-studies/pca-workbench.html') },
-        { label: 'Vat Lexicon', href: href('bot-lexicon-portal.html') },
+        { label: 'Scatter Lab', href: 'https://scatter-lab.vercel.app/', external: true },
+        { label: 'Vat Lexicon', href: 'https://www.vat.social/lexicon/index.html', external: true },
         { label: 'Rate My Professor Analysis', href: href('capstone.html') },
         { label: 'Movie Ratings Hypothesis Testing', href: href('project1.html') }
       ]
@@ -33,7 +33,7 @@
       label: 'Physical computing & wearables',
       href: `${href('datascience.html')}#physical-computing`,
       items: [
-        { label: 'Jacket Link', href: href('case-studies/jacket-link.html') },
+        { label: 'ADHD Jacket', href: href('case-studies/jacket-link.html') },
         { label: 'WearabLLM', href: href('case-studies/wearabllm.html') },
         { label: 'Pixel Chase', href: href('case-studies/pixel-chase.html') }
       ]
@@ -84,7 +84,7 @@
         ${navItems.slice(1).map((item) => `
           <a class="site-menu__link${current === item.key ? ' is-current' : ''}" href="${item.href}"${current === item.key ? ' aria-current="page"' : ''}>${item.label}</a>
         `).join('')}
-        <a class="site-menu__utility site-menu__resume" href="${href('resume/Corina-Kaiser-Resume-May-2026.pdf')}" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
+        <a class="site-menu__utility site-menu__resume" href="${href('resume/Kaiser_Resume_Data_QA_Eval.pdf')}" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
         <a class="site-menu__github" href="https://github.com/kaiser-factorial" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -108,6 +108,7 @@
   const menu = nav.querySelector('.site-menu');
   const workMenu = nav.querySelector('.site-work-menu');
   const workToggle = nav.querySelector('.site-work-menu__toggle');
+  const workDropdown = nav.querySelector('.site-work-dropdown');
   const closeWorkMenu = () => {
     workToggle.setAttribute('aria-expanded', 'false');
     workMenu.classList.remove('is-open');
@@ -126,9 +127,22 @@
 
   workToggle.addEventListener('click', (event) => {
     event.stopPropagation();
+    workMenu.classList.remove('is-escape-closed');
     const willOpen = workToggle.getAttribute('aria-expanded') !== 'true';
     workToggle.setAttribute('aria-expanded', String(willOpen));
     workMenu.classList.toggle('is-open', willOpen);
+  });
+
+  workMenu.addEventListener('pointerenter', () => {
+    if (window.innerWidth > 760) workMenu.classList.remove('is-escape-closed');
+  });
+  workMenu.addEventListener('pointerleave', () => {
+    if (!workMenu.contains(document.activeElement)) workMenu.classList.remove('is-escape-closed');
+  });
+  workMenu.addEventListener('focusout', (event) => {
+    if (!workMenu.contains(event.relatedTarget) && !workMenu.matches(':hover')) {
+      workMenu.classList.remove('is-escape-closed');
+    }
   });
 
   menu.addEventListener('click', (event) => {
@@ -136,7 +150,14 @@
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
+    if (event.key !== 'Escape') return;
+    if (window.innerWidth > 760 && getComputedStyle(workDropdown).display !== 'none') {
+      workMenu.classList.add('is-escape-closed');
+      closeMenu();
+      workToggle.focus();
+      return;
+    }
+    closeMenu();
   });
 
   window.addEventListener('resize', () => {
@@ -230,49 +251,15 @@
 
   if (practiceSelector && desktopEvidence && mobileEvidence) {
     const practiceTopics = [...practiceSelector.querySelectorAll('[data-practice]')];
-    const practiceEvidence = {
-      ai: {
-        label: 'AI systems & research',
-        skills: ['Applied AI systems', 'Representation engineering', 'Model behavior & evaluation'],
-        projects: [
-          { label: 'NemoH Routing Research', href: href('case-studies/nemoh-routing.html') },
-          { label: 'Unified Memory Hub', href: href('case-studies/memory-hub.html') }
-        ]
-      },
-      systems: {
-        label: 'Systems development',
-        skills: ['Full-stack applications', 'Local-first infrastructure', 'Shared state & developer tools'],
-        projects: [
-          { label: 'Joint Session', href: href('case-studies/joint-ai-chat.html') },
-          { label: 'Ledger + Bulwork', href: href('case-studies/ledger-bulwork.html') }
-        ]
-      },
-      analysis: {
-        label: 'Statistics & data analysis',
-        skills: ['PCA & clustering', 'Statistical modeling', 'Interactive visualization'],
-        projects: [
-          { label: 'Scatter Lab', href: href('case-studies/pca-workbench.html') },
-          { label: 'Vat Lexicon', href: href('bot-lexicon-portal.html') }
-        ]
-      },
-      physical: {
-        label: 'Physical computing',
-        skills: ['Embedded systems', 'Wearable interaction', 'Firmware & Bluetooth'],
-        projects: [
-          { label: 'Jacket Link', href: href('case-studies/jacket-link.html') },
-          { label: 'WearabLLM', href: href('case-studies/wearabllm.html') }
-        ]
-      }
-    };
+    const practiceEvidence = { ai: { label: workGroups[0].label, skills: ['Multi-agent systems', 'Model behavior', 'Agent collaboration'], projects: workGroups[0].items }, analysis: { label: workGroups[1].label, skills: ['PCA & clustering', 'Statistical modeling', 'Interactive visualization'], projects: workGroups[1].items }, physical: { label: workGroups[2].label, skills: ['Embedded systems', 'Wearable interaction', 'Firmware & Bluetooth'], projects: workGroups[2].items }, creative: { label: workGroups[3].label, skills: ['Poetry', 'Interactive art', 'Photography'], projects: workGroups[3].items } };
     let activeTopic = null;
     let pinnedTopic = null;
 
     const evidenceMarkup = (topic) => {
       const evidence = practiceEvidence[topic];
       const skills = evidence.skills.map((skill) => `<li>${skill}</li>`).join('');
-      const projects = evidence.projects.map((project) => `<li><a href="${project.href}">${project.label} <span aria-hidden="true">→</span></a></li>`).join('');
+      const projects = evidence.projects.map((project) => `<li><a href="${project.href}"${project.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${project.label} <span aria-hidden="true">${project.external ? '↗' : '→'}</span></a></li>`).join('');
       return `
-        <p class="home-evidence__eyebrow">In practice</p>
         <h2 class="home-evidence__title">${evidence.label}</h2>
         <div class="home-evidence__columns">
           <section class="home-evidence__column" aria-label="Skills">

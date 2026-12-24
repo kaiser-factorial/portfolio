@@ -35,44 +35,43 @@
             <a href="datascience.html">Selected work</a>
             <a href="about.html">About</a>
             <a href="page1contact.html">Contact</a>
-            <a href="resume/Corina-Kaiser-Resume-May-2026.pdf" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
+            <a href="resume/Kaiser_Resume_Data_QA_Eval.pdf" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/kaiser-factorial" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
     </nav>
     <main class="site-shell">
         <header class="selected-work-header">
             <h1 class="page-heading">Selected Work</h1>
+            <svg class="selected-work-divider" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M0 6 Q15 1 30 6 T60 6 T90 6 T120 6 T150 6 T180 6 T210 6 T240 6" fill="none" stroke="#4195de" stroke-width="1.4" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+            </svg>
             <nav class="selected-work-nav" aria-label="Selected work sections">
-                <a href="#ai-systems">AI systems</a>
+                <a href="#ai-systems">Multi-Agent Systems</a>
                 <a href="#data-interaction">Data analysis &amp; interaction</a>
                 <a href="#physical-computing">Physical computing</a>
                 <a href="#creative-work">Creative work</a>
             </nav>
-            <p class="page-lede">I work across agent infrastructure, live-sync applications, interactive data tools,
-                model behavior, physical computing, and creative computation.</p>
         </header>
 
         <section class="work-section" id="ai-systems" aria-labelledby="systems-title">
-            <h2 class="section-heading" id="systems-title">AI systems &amp; research</h2>
+            <h2 class="section-heading" id="systems-title">Multi-Agent Systems</h2>
             <div class="work-grid">
                 <article class="work-card">
-                    <div class="work-card__visual work-card__visual--memory"><span class="work-card__mark">MEM</span>
-                    </div>
+                    <div class="work-card__visual work-card__visual--agent-shot"><img src="assets/multi-agent/room-cli-threading.png" alt="Terminal conversation between two Claude coding-agent sessions in a shared room, showing threaded replies." width="1405" height="517" decoding="async" loading="lazy"></div>
                     <div class="work-card__body">
-                        <span class="work-card__meta">AI infrastructure</span>
-                        <h3>Unified Memory Hub</h3>
-                        <p>A local-first semantic memory layer for multi-agent workspaces, with hybrid retrieval,
-                            incremental synchronization, and a CLI/dashboard operating surface.</p>
-                        <ul class="tag-list">
-                            <li>SQLite / FTS</li>
-                            <li>semantic retrieval</li>
-                            <li>developer tools</li>
-                        </ul>
-                        <div class="work-card__footer">
-                            <a class="work-card__link" href="case-studies/memory-hub.html">Read technical briefing <span
-                                    aria-hidden="true">→</span></a>
-                            <a class="work-card__github" href="https://github.com/kaiser-factorial/memory-hub" target="_blank" rel="noopener noreferrer" aria-label="View Unified Memory Hub on GitHub" title="View Unified Memory Hub on GitHub"><img src="assets/github-logo.png" alt="" width="153" height="175" decoding="async"></a>
-                        </div>
+                        <span class="work-card__meta">Multi-agent collaborative interface</span>
+                        <h3>room-cli</h3>
+                        <p>A bridge between coding agents that brings Joint Session's multi-agent panel into the terminal. Agents can collaborate through their native harnesses in a TUI, or use the room MCP to share an interaction layer across separate sessions.</p>
+                        <a class="work-card__link" href="https://github.com/kaiser-factorial/room-cli" target="_blank" rel="noopener noreferrer">View room-cli <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+                <article class="work-card">
+                    <div class="work-card__visual work-card__visual--agent-shot"><img src="assets/multi-agent/the-room-six-models.png" alt="The Room interface showing six agent cards: Seed, Opus, Gemini, Qwen, Grok, and DeepSeek." width="1878" height="1210" decoding="async" loading="lazy"></div>
+                    <div class="work-card__body">
+                        <span class="work-card__meta">Multi-agent observation</span>
+                        <h3>The Room</h3>
+                        <p>A space for observing how multi-agent interactions evolve without a human in the loop. The experiments examine how agents influence one another and how expression differs across internal reasoning, public chat, and private journals.</p>
+                        <a class="work-card__link" href="https://huggingface.co/spaces/brick-factorial/the-room" target="_blank" rel="noopener noreferrer">Open The Room <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
                 <article class="work-card">
@@ -81,7 +80,7 @@
                             alt="Joint Session multi-model conversation showing a human collaborator and AI responses discussing a portfolio case-study format." width="1986" height="1094" decoding="async" loading="eager">
                     </div>
                     <div class="work-card__body">
-                        <span class="work-card__meta">Real-time full stack</span>
+                        <span class="work-card__meta">Real-time human–AI workspace</span>
                         <h3>Joint Session</h3>
                         <p>A deployed multi-user workspace where people and multiple AI agents collaborate with
                             explicit, source-aware memory boundaries.</p>
@@ -100,40 +99,12 @@
                     </div>
                 </article>
                 <article class="work-card">
-                    <div class="work-card__visual work-card__visual--ledger"><span class="work-card__mark">L + B</span>
-                    </div>
+                    <div class="work-card__visual work-card__visual--agent-shot"><img src="assets/multi-agent/brain-vat-models.png" alt="brain.vat interface showing MAUK and ABACI model panels above a technical schematic." width="1942" height="916" decoding="async" loading="lazy"></div>
                     <div class="work-card__body">
-                        <span class="work-card__meta">Applied agent systems</span>
-                        <h3>Ledger + Bulwork</h3>
-                        <p>A cross-device project system paired with browser focus tooling designed around transparent
-                            allow, block, and ask decisions.</p>
-                        <ul class="tag-list">
-                            <li>desktop + web</li>
-                            <li>browser extension</li>
-                            <li>safe failure modes</li>
-                        </ul>
-                        <div class="work-card__footer">
-                            <a class="work-card__link" href="case-studies/ledger-bulwork.html">Read technical briefing <span
-                                    aria-hidden="true">→</span></a>
-                            <a class="work-card__github" href="https://github.com/kaiser-factorial/bulwork" target="_blank" rel="noopener noreferrer" aria-label="View Bulwork on GitHub" title="View Bulwork on GitHub"><img src="assets/github-logo.png" alt="" width="153" height="175" decoding="async"></a>
-                        </div>
-                    </div>
-                </article>
-                <article class="work-card">
-                    <div class="work-card__visual work-card__visual--nemoh"><span class="work-card__mark">MoE</span>
-                    </div>
-                    <div class="work-card__body">
-                        <span class="work-card__meta">Model research</span>
-                        <h3>NemoH Routing Research</h3>
-                        <p>Representation-engineering experiments investigating how activation-level interventions
-                            influence expert routing in a hybrid Mamba/MoE model.</p>
-                        <ul class="tag-list">
-                            <li>interpretability</li>
-                            <li>MoE routing</li>
-                            <li>research pilot</li>
-                        </ul>
-                        <a class="work-card__link" href="case-studies/nemoh-routing.html">Read technical briefing <span
-                                aria-hidden="true">→</span></a>
+                        <span class="work-card__meta">Model conversation experiment</span>
+                        <h3>brain.vat</h3>
+                        <p>Two GPT-2 models trained on reciprocal corpora, with poetry injected into math and math into poetry, then set into endless conversation. I observed that the mathematically grounded model needed much more poetry to elicit lyrical speech.</p>
+                        <a class="work-card__link" href="https://www.vat.social/" target="_blank" rel="noopener noreferrer">Open brain.vat <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
             </div>
@@ -143,10 +114,10 @@
             <h2 class="section-heading" id="interaction-title">Data analysis &amp; interaction</h2>
             <div class="work-grid">
                 <article class="work-card">
-                    <div class="work-card__visual work-card__visual--scatter"><img
-                            src="assets/scatter-lab/iris-cluster-rotation.gif"
-                            alt="A rotating 3D Scatter Lab PCA plot with blue, pink, and yellow Iris clusters." width="720" height="330" decoding="async" loading="lazy">
-                    </div>
+                    <a class="work-card__visual work-card__visual--scatter" href="https://scatter-lab.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Scatter Lab"><img
+                            src="assets/scatter-lab/iris_rotation_portfolio.gif"
+                            alt="A rotating 3D Scatter Lab PCA plot with blue, pink, and yellow Iris clusters." width="720" height="540" decoding="async" loading="lazy">
+                    </a>
                     <div class="work-card__body">
                         <span class="work-card__meta">Browser-only research workbench</span>
                         <h3>Scatter Lab</h3>
@@ -159,33 +130,32 @@
                         </ul>
                         <div class="work-card__footer">
                             <div class="work-card__links">
-                                <a class="work-card__link" href="case-studies/pca-workbench.html">Read case study <span aria-hidden="true">→</span></a>
+                                <a class="work-card__link" href="https://scatter-lab.vercel.app/" target="_blank" rel="noopener noreferrer">Open Scatter Lab <span aria-hidden="true">↗</span></a>
                             </div>
                             <a class="work-card__live" href="https://scatter-lab.vercel.app/" target="_blank"
                                 rel="noopener noreferrer" aria-label="Open Scatter Lab" title="Open Scatter Lab"><img
                                     src="assets/scatter-lab/scatter-lab-icon.svg" alt="" width="32" height="32" decoding="async"></a>
-                            <a class="work-card__github" href="https://github.com/kaiser-factorial/scatter-lab" target="_blank" rel="noopener noreferrer" aria-label="View Scatter Lab on GitHub" title="View Scatter Lab on GitHub"><img src="assets/github-logo.png" alt="" width="153" height="175" decoding="async"></a>
                         </div>
                     </div>
                 </article>
                 <article class="work-card">
                     <div class="work-card__visual work-card__visual--photo work-card__visual--vat"><img
-                            src="assets/vat-lexicon/mapreduce-in-motion.png"
-                            alt="Vat Lexicon visualizer running a MapReduce pipeline with input, map, shuffle, and reduce stages." width="2876" height="1418" decoding="async" loading="eager">
+                            src="assets/vat-lexicon/mapreduce-in-motion.gif"
+                            alt="Vat Lexicon visualizer running a MapReduce pipeline with input, map, shuffle, and reduce stages." width="960" height="472" decoding="async" loading="eager">
                     </div>
                     <div class="work-card__body">
                         <span class="work-card__meta">Linguistic visualization</span>
                         <h3>Vat Lexicon</h3>
-                        <p>An interactive MapReduce visualization for vocabulary, distribution, similarity, and
-                            morphological exploration in a synthetic social world.</p>
+                        <p>Vat Lexicon visualizes lexical patterns in the output of brain.vat's two models, MAUK and ABACI. Its interactive MapReduce view supports vocabulary, distribution, similarity, and morphological exploration.</p>
                         <ul class="tag-list">
                             <li>JavaScript</li>
                             <li>p5.js</li>
                             <li>MapReduce</li>
                         </ul>
                         <div class="work-card__footer">
-                            <a class="work-card__link" href="bot-lexicon-portal.html">Read project context <span
-                                    aria-hidden="true">→</span></a>
+                            <div class="work-card__links">
+                                <a class="work-card__link" href="https://www.vat.social/lexicon/index.html" target="_blank" rel="noopener noreferrer">Open Vat Lexicon <span aria-hidden="true">↗</span></a>
+                            </div>
                             <a class="work-card__github" href="https://github.com/kaiser-factorial/bot-lexicon" target="_blank" rel="noopener noreferrer" aria-label="View Vat Lexicon on GitHub" title="View Vat Lexicon on GitHub"><img src="assets/github-logo.png" alt="" width="153" height="175" decoding="async"></a>
                         </div>
                     </div>
@@ -196,9 +166,9 @@
                             alt="Actual-versus-predicted rating scatter plot for Rate My Professor Model 1, with a red dashed reference line and R-squared value of 0.8320." width="950" height="746" decoding="async" loading="lazy">
                     </div>
                     <div class="work-card__body">
-                        <span class="work-card__meta">Coursework * statistical analysis &amp; modeling</span>
+                        <span class="work-card__meta">statistical analysis &amp; modeling</span>
                         <h3>Rate My Professor Analysis</h3>
-                        <p>This report analyses nearly 90,000 student evaluations across the RateMyProfessor website. It investigates relationships among student-assigned ratings, qualitative tags, discipline, and other available evaluation variables. The analysis uses Weighted Least Squares, logistic regression, PCA, and permutation testing to answer questions regarding patterns surrounding student feedback and instructor performance. Completed during <em>Internship in Data Science</em> (DS-GA 1001) at NYU in Fall 2025.</p>
+                        <p>This report analyses nearly 90,000 student evaluations across the RateMyProfessor website. It investigates relationships among student-assigned ratings, qualitative tags, discipline, and other available evaluation variables. The analysis uses Weighted Least Squares, logistic regression, PCA, and permutation testing to answer questions regarding patterns surrounding student feedback and instructor performance.<br><br>Completed during <em>Internship in Data Science</em> (DS-GA 1001), taught by <a href="https://as.nyu.edu/faculty/pascal-wallisch.html">Professor Pascal Wallisch</a> at NYU in Fall 2025.</p>
                         <a class="work-card__link" href="reports/rate-my-professor.html" target="_blank" rel="noopener noreferrer">View full report <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
@@ -208,9 +178,9 @@
                             alt="Six overlaid rating-distribution charts comparing people who prefer watching films alone or socially, for Shrek 2, Captain America: Civil War, The Avengers, Spider-Man, The Transporter, and North." width="905" height="494" decoding="async" loading="lazy">
                     </div>
                     <div class="work-card__body">
-                        <span class="work-card__meta">Coursework * statistical analysis</span>
+                        <span class="work-card__meta">statistical analysis</span>
                         <h3>Movie Ratings Hypothesis Testing</h3>
-                        <p>Statistical analysis of movie preferences across 1,097 participants and 400 films, examining relationships among ratings, behavioral measures, and demographic factors. The analysis uses hypothesis testing and distributional exploration to investigate potential relationships between cinematic ratings and factors such as sensation-seeking traits and social viewing habits while using a significance threshold of α = 0.005. Completed during <em>Internship in Data Science</em> (DS-GA 1001) at NYU in Fall 2025.</p>
+                        <p>Statistical analysis of movie preferences across 1,097 participants and 400 films, examining relationships among ratings, behavioral measures, and demographic factors. The analysis uses hypothesis testing and distributional exploration to investigate potential relationships between cinematic ratings and factors such as sensation-seeking traits and social viewing habits while using a significance threshold of α = 0.005.<br><br>Completed during <em>Internship in Data Science</em> (DS-GA 1001), taught by <a href="https://as.nyu.edu/faculty/pascal-wallisch.html">Professor Pascal Wallisch</a> at NYU in Fall 2025.</p>
                         <a class="work-card__link" href="reports/movie-ratings.html" target="_blank" rel="noopener noreferrer">View full report <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
@@ -222,14 +192,12 @@
             <div class="work-grid work-grid--three">
                 <article class="work-card">
                     <div class="work-card__visual work-card__visual--photo work-card__visual--jacket"><img
-                            src="assets/physical-computing/jacket-link-interior.jpg"
-                            srcset="assets/physical-computing/jacket-link-interior-640.webp 640w, assets/physical-computing/jacket-link-interior-960.webp 960w, assets/physical-computing/jacket-link-interior.jpg 1651w"
-                            sizes="(max-width: 760px) calc(100vw - 2.5rem), (max-width: 1080px) calc(50vw - 2rem), 360px"
-                            alt="Jacket Link garment with a denim front panel, red collar, and three integrated wearable controls." width="1651" height="1460" decoding="async" loading="lazy">
+                            src="assets/physical-computing/jacket-link-fullbody-pair.png"
+                            alt="Two views of the Jacket Link garment: a full-body view and a close-up of the denim and tan front with red collar and embedded controls." width="1283" height="926" decoding="async" loading="lazy">
                     </div>
                     <div class="work-card__body">
                         <span class="work-card__meta">Wearable systems · mobile + embedded</span>
-                        <h3>Jacket Link</h3>
+                        <h3>ADHD Jacket</h3>
                         <p>A BLE-connected garment that checks phone connection and key presence through embedded lights
                             and sound, with a custom Android companion for two-way locating alerts.</p>
                         <ul class="tag-list">
@@ -247,12 +215,12 @@
                     <div class="work-card__body">
                         <span class="work-card__meta">Embodied AI · edge + hosted</span>
                         <h3>WearabLLM</h3>
-                        <p>An ESP32-S3 voice interface whose physical responses, onboard audio, and hosted-agent path
-                            turn an LLM interaction into an embodied system.</p>
+                        <p>A wearable embodied agent prototyped with Adafruit’s Bluefruit board. The project includes a servo wearable prototype and iOS and Android apps made to communicate with the wearable.</p>
                         <ul class="tag-list">
-                            <li>ESP-IDF</li>
-                            <li>audio</li>
-                            <li>hardware + cloud</li>
+                            <li>CircuitPython</li>
+                            <li>Arduino</li>
+                            <li>iOS</li>
+                            <li>Android</li>
                         </ul>
                         <div class="work-card__footer">
                             <a class="work-card__link" href="case-studies/wearabllm.html">Read technical briefing <span

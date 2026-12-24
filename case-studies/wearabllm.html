@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="WearabLLM: an ESP32-S3 wearable voice interface spanning embedded audio, physical response design, and a protected hosted-agent path.">
+    <meta name="description" content="WearabLLM: a watch concept developed into a servo wearable prototype.">
     <link rel="canonical" href="https://kaiser-factorial.github.io/portfolio/case-studies/wearabllm.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Corina Kaiser">
     <meta property="og:title" content="WearabLLM — Corina Kaiser">
-    <meta property="og:description" content="An ESP32-S3 wearable voice interface with embedded audio, physical response design, and a protected hosted-agent path.">
+    <meta property="og:description" content="A watch concept developed into a servo wearable prototype.">
     <meta property="og:url" content="https://kaiser-factorial.github.io/portfolio/case-studies/wearabllm.html">
     <meta property="og:image" content="https://kaiser-factorial.github.io/portfolio/assets/social/wearabllm.png">
     <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
     <meta property="og:image:alt" content="WearabLLM wearable voice-interface graphic.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="WearabLLM — Corina Kaiser">
-    <meta name="twitter:description" content="An ESP32-S3 wearable voice interface with embedded audio, physical response design, and a protected hosted-agent path.">
+    <meta name="twitter:description" content="A watch concept developed into a servo wearable prototype.">
     <meta name="twitter:image" content="https://kaiser-factorial.github.io/portfolio/assets/social/wearabllm.png">
     <meta name="twitter:image:alt" content="WearabLLM wearable voice-interface graphic.">
     <title>WearabLLM — Corina Kaiser</title>
@@ -31,30 +31,28 @@
             <a href="../datascience.html">Selected work</a>
             <a href="../about.html">About</a>
             <a href="../page1contact.html">Contact</a>
-            <a href="../resume/Corina-Kaiser-Resume-May-2026.pdf" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
+            <a href="../resume/Kaiser_Resume_Data_QA_Eval.pdf" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/kaiser-factorial" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
     </nav>
     <main class="site-shell">
         <header class="case-hero">
-            <div><p class="eyebrow">Embodied AI · edge + hosted</p><h1 class="page-heading">WearabLLM</h1><p class="page-lede">A wearable voice interface that combines onboard audio, expressive physical feedback, and a protected hosted-agent path—so the interaction is more than another chat window.</p><div class="button-row"><a class="button-link" href="../datascience.html#physical-computing">Back to physical computing <span aria-hidden="true">→</span></a></div></div>
-            <aside class="case-status"><span>Current project state</span><strong>Active ESP32-S3 hardware prototype with distinct, documented verification boundaries</strong></aside>
+            <div><p class="eyebrow">Embodied AI</p><h1 class="page-heading">WearabLLM</h1><p class="page-lede">A wearable embodied agent prototyped with Adafruit’s Bluefruit board.</p><div class="button-row"><a class="button-link" href="../datascience.html#physical-computing">Back to physical computing <span aria-hidden="true">→</span></a></div></div>
+            <aside class="case-status"><span>Prototype</span><strong>Prototype developed during a wearables course at NYU Tandon taught by <a href="https://engineering.nyu.edu/faculty/kathleen-mcdermott">Professor Kathleen McDermott</a>.</strong></aside>
         </header>
+        <section class="wearabllm-evolution case-copy" aria-labelledby="wearabllm-evolution-title">
+            <h2 id="wearabllm-evolution-title">How it evolved</h2>
+            <p>The first idea was a watch. A servo wearable made the physical response more expressive; the clip here shows that stage. I also made iOS and Android apps to communicate with the wearable.</p>
+            <div class="wearabllm-evolution__media">
+                <figure class="case-media case-media--video"><video controls playsinline preload="metadata" poster="../assets/physical-computing/wearabLLM_servo-poster.jpg" aria-label="Servo wearable prototype"><source src="../assets/physical-computing/wearabLLM_servo.mp4" type="video/mp4">Your browser does not support this video.</video><figcaption>Servo wearable prototype.</figcaption></figure>
+                <aside class="wearabllm-evolution__sidebar"><h3 class="wearabllm-feedback-title">Across prototypes</h3><div class="case-system-map wearabllm-feedback-map" aria-label="Wearable feedback and command paths explored across prototypes"><span>Bluetooth serial commands from a computer bridge or an iOS or Android app</span><span>LED answers, stored audio cues, and speaker-tone pitch</span><span>Servo movement as another interaction</span></div></aside>
+            </div>
+        </section>
         <section class="case-grid">
             <div class="case-copy">
-                <h2>The question</h2><p>What changes when an AI companion’s primary output is not another chat window, but a physical and expressive presence? WearabLLM treats the device’s audio, color, and timing as part of the response itself.</p>
-                <h2>What I built</h2><p>I built and flashed firmware for a Waveshare ESP32-S3 audio board with microphone capture, speaker output, an RGB response language, BOOT/PTT activation, and a local <em>Hi ESP</em> wake path. The normal design sends audio over Wi-Fi to a protected hosted service; a local bridge remains available for development and richer memory experiments.</p>
-                <div class="case-system-map" aria-label="WearabLLM system path">
-                    <span>Physical initiation: BOOT/PTT or local wake phrase</span>
-                    <span>Onboard interaction: microphone capture, RGB state, speaker output</span>
-                    <span>Protected hosted path: transcription, language response, and text-to-speech</span>
-                    <span>Optional private continuity: bounded session context and transcript logging</span>
-                </div>
-                <h2>Engineering through the abstraction axis</h2><p>The project moves deliberately between board-level constraints and service-level behavior: I2S audio capture, firmware configuration, network requests, response normalization, TTS playback, and a carefully limited memory/logging path. That makes it a useful example of how system-design decisions show up directly in an embodied interface.</p>
-                <h2>What is verified</h2><p>The current hardware project has documented local builds and flashes, observed board boot, wake/PTT capture, non-silent microphone recording, physical speaker tones, valid TTS playback, and session-context recall through the bridge. Firmware, bridge, app, and protocol checks are also maintained separately.</p>
-                <h2>Validation boundary</h2><p>A single end-to-end physical session that combines every hosted step—wake or PTT, microphone capture, remote request, LED response, audible TTS, and transcript persistence—still needs a final focused confirmation. This public page intentionally does not expose device-control endpoints, private logs, or credentials.</p>
+                <h2>Systems Design for Embodied Interfaces</h2><p>The first two prototypes could not produce speech, so I used the Bluefruit’s LEDs for quick answers: green for yes and red for no. I downloaded a few audio files onto the Bluefruit so the agent could play cues, and used the pitch of speaker tones as another signal. I also added a servo as another way to interact. These prototypes primarily used serial commands over Bluetooth from either a bridge on my computer or an iOS or Android app.</p>
             </div>
-            <aside><div class="case-system-map" aria-label="WearabLLM interaction layers"><span>Voice and physical presence</span><span>Embedded audio and response firmware</span><span>Hosted-agent service and guarded memory</span></div><ul class="case-facts"><li><strong>Focus</strong><span>Firmware, audio, device interaction, hosted agents</span></li><li><strong>Hardware</strong><span>Waveshare ESP32-S3 audio board, microphone, speaker, and seven onboard RGB LEDs</span></li><li><strong>Stack</strong><span>C / ESP-IDF, ESP-SR, Python, OpenAI-hosted services, Supabase</span></li><li><strong>Public boundary</strong><span>Static case study, not remote device control or a public transcript viewer</span></li></ul></aside>
+            <aside><ul class="case-facts"><li><strong>Focus</strong><span>Feedback across iterations: LEDs, stored audio cues, speaker tones, and servo movement</span></li><li><strong>Stack</strong><span>CircuitPython, Arduino, iOS, Android</span></li></ul></aside>
         </section>
     </main>
     <footer class="site-footer"><div class="site-footer__inner"><span>Corina Kaiser · WearabLLM</span><span><a href="mailto:kaiser.factorial@gmail.com">Discuss the project</a></span></div></footer>
